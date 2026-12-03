@@ -1,0 +1,19 @@
+{
+  "city": {
+    "name": "Synthetic test city",
+    "slug": "synthetic",
+    "k": 8,
+    "params": {}
+  },
+  "k": 8,
+  "params": {
+    "radius_km": 1.0,
+    "port_uptime": 0.75,
+    "site_uptime": 0.95,
+    "base_need": 0.2,
+    "renter_factor": 0.5,
+    "new_site_ports": 2,
+    "monte_carlo_runs": 2000,
+    "seed": 4900
+  }
+}

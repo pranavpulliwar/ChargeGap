@@ -1,0 +1,27 @@
+{
+  "run_date": "2026-12-02",
+  "arcgis_version": "3.6",
+  "sites": 51,
+  "isolated_sites_1km": 7,
+  "isolated_site_names": [
+    "Guelph - Victoria Road Recreation Centre",
+    "Guelph - Centennial Arena",
+    "Guelph - West End Community Centre",
+    "Denny's",
+    "Alectra - 395 Southgate Dr - Public (L3 -50kW)",
+    "2704337 ONT INC CHARGE 1",
+    "465 Watson Pkwy N"
+  ],
+  "isolated_and_single_port": 2,
+  "python_isolated_sites_1km": 7,
+  "matches_python": true,
+  "coverage_1km_area_km2": 56.54,
+  "kernel_density": "port_density raster saved (ports per km2, 50 m cells, 1 km radius)",
+  "synthetic_layers": [
+    "syn_existing_stations",
+    "syn_proposed_farthest",
+    "syn_proposed_max_cover",
+    "syn_proposed_chargegap",
+    "syn_demand_points"
+  ]
+}

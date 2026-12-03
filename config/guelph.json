@@ -1,0 +1,17 @@
+{
+  "name": "Guelph, ON",
+  "slug": "guelph",
+  "csd": ["3523008"],
+  "bbox": [43.46, -80.36, 43.62, -80.12],
+  "demand_file": "data/guelph_demand.csv",
+  "stations_file": "data/stations_ON.json",
+  "k": 8,
+  "params": {
+    "radius_km": 1.0,
+    "port_uptime": 0.75,
+    "site_uptime": 0.95,
+    "base_need": 0.2,
+    "renter_factor": 0.5,
+    "new_site_ports": 2
+  }
+}

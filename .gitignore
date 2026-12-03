@@ -1,0 +1,31 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Large or re-downloadable inputs
+# 2021 Census files (~8.8 GB); download from Statistics Canada (see README)
+data/raw/
+# Re-create with: python scripts/fetch_stations.py --province ON
+data/stations_ON.json
+
+# ArcGIS lock files (created while a geodatabase is open in ArcGIS Pro)
+*.lock
+
+# macOS / Windows clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Included on purpose (not ignored): data/guelph_demand.csv, outputs/guelph/, outputs/arcgis/
+# (chargegap.gdb, maps, .ppkx), outputs/validation/, outputs/synthetic/
+
+# Older duplicate of scripts/arcgis_analysis.py (kept locally, not tracked)
+/arcgis/
+
+# ArcGIS Pro import logs (written when packaging the project)
+outputs/arcgis/ImportLog/
+
+# local working notes
+CLAUDE.md

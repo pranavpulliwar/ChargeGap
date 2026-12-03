@@ -1,0 +1,52 @@
+id,name,lat,lon,l2_ports,dcfc_ports,network,city,province,ports,source,avail
+83533,University of Guelph - Lot 30,43.52724542905488,-80.23425339685059,8,0,Non-Networked,Guelph,ON,8,existing,0.9499855041503906
+83534,University of Guelph - Lot 31,43.52819547000001,-80.225068444458,4,0,Non-Networked,Guelph,ON,4,existing,0.9462890625
+94380,University of Guelph - Lot 23,43.53362450208035,-80.23126701327516,6,0,Non-Networked,Guelph,ON,6,existing,0.94976806640625
+120899,University of Guelph - Lot 15,43.53440988486619,-80.22066082936097,8,0,Non-Networked,Guelph,ON,8,existing,0.9499855041503906
+120900,University of Guelph - Lot 48,43.53396773943322,-80.22741565941617,2,0,Non-Networked,Guelph,ON,2,existing,0.890625
+120901,University of Guelph - Lot 49,43.534329390077,-80.22766905820583,4,0,Non-Networked,Guelph,ON,4,existing,0.9462890625
+129514,FLO - Guelph Junction,43.537338,-80.257931,2,0,FLO,Guelph,ON,2,existing,0.890625
+145208,Guelph Campus,43.5381,-80.294501,1,0,FLO,Guelph,ON,1,existing,0.7124999999999999
+147228,Market Parkade,43.542911,-80.249168,4,0,FLO,Guelph,ON,4,existing,0.9462890625
+167985,University of Guelph - Lot 4,43.529712,-80.227245,2,0,Non-Networked,Guelph,ON,2,existing,0.890625
+170691,Guelph - West Parkade,43.5457888,-80.2480456,4,0,FLO,Guelph,ON,4,existing,0.9462890625
+170692,Guelph - East Parkade,43.5468632,-80.2461424,4,0,FLO,Guelph,ON,4,existing,0.9462890625
+185935,Swtch Energy,43.49932002001877,-80.19100622620483,2,0,SWTCH,Guelph,ON,2,existing,0.890625
+190878,Guelph - Riverside Park,43.56344,-80.269911,2,0,FLO,Guelph,ON,2,existing,0.890625
+190879,Guelph - Victoria Road Recreation Centre,43.563381,-80.238553,4,0,FLO,Guelph,ON,4,existing,0.9462890625
+193510,Guelph - Exhibition Park Arena,43.5522626,-80.2673002,2,0,FLO,Guelph,ON,2,existing,0.890625
+193511,Guelph - Covered Bridge,43.5399857,-80.2437954,1,0,FLO,Guelph,ON,1,existing,0.7124999999999999
+193814,Guelph - Centennial Arena,43.5225229,-80.2513266,2,0,FLO,Guelph,ON,2,existing,0.890625
+193815,Guelph - Civic Museum,43.5434323,-80.2535965,1,0,FLO,Guelph,ON,1,existing,0.7124999999999999
+194300,Guelph - West End Community Centre,43.523909,-80.292396,4,0,FLO,Guelph,ON,4,existing,0.9462890625
+201702,Denny's,43.5489033791472,-80.3003396669818,0,1,SWTCH,Guelph,ON,1,existing,0.7124999999999999
+201703,Swtch Energy - Bryden Apartments,43.5302500708203,-80.2609534648292,2,0,SWTCH,Guelph,ON,2,existing,0.890625
+201704,Clairfield Commons,43.500534280335,-80.1906699247874,2,0,SWTCH,Guelph,ON,2,existing,0.890625
+202971,3 Candlewood Drive,43.528423,-80.280131,2,0,FLO,Guelph,ON,2,existing,0.890625
+209319,First Capital Asset Management LP,43.4993,-80.19111,2,0,Non-Networked,Guelph,ON,2,existing,0.890625
+213607,University of Guelph - Lot 59,43.527987,-80.230383,2,0,Non-Networked,Guelph,ON,2,existing,0.890625
+256989,Barry Cullen Cadillac - Outdoor,43.536445,-80.3179731,5,0,FLO,Guelph,ON,5,existing,0.9490722656249999
+257384,University of Guelph - Lot 12,43.533245,-80.222605,8,0,Non-Networked,Guelph,ON,8,existing,0.9499855041503906
+257385,University of Guelph - Guelph Turf Institute,43.54086,-80.221582,1,0,Non-Networked,Guelph,ON,1,existing,0.7124999999999999
+260043,Alectra - 395 Southgate Dr - Public (L3 -50kW),43.499483,-80.222543,0,1,FLO,Guelph,ON,1,existing,0.7124999999999999
+306615,URBN Lofts - Guelph,43.5038909,-80.1897186,18,0,FLO,Guelph,ON,18,existing,0.9499999999861757
+315979,Barry Cullen Cadillac - Smart DC,43.5365193,-80.3180889,0,2,FLO,Guelph,ON,2,existing,0.890625
+323172,"19 Woodlawn, south side P31",43.56537,-80.275614,1,0,FLO,Guelph,ON,1,existing,0.7124999999999999
+325881,SWTCH Energy Inc.,43.5004,-80.1913,2,0,SWTCH,Guelph,ON,2,existing,0.890625
+332137,2704337 ONT INC CHARGE 1,43.491202,-80.209208,2,0,ChargePoint Network,Guelph,ON,2,existing,0.890625
+345206,SWTCH Energy Inc.,43.54650116,-80.24880219,2,0,SWTCH,Guelph,ON,2,existing,0.890625
+350187,Canadian Mental Health Facility - Inside,43.5634631,-80.2740535,3,0,FLO,Guelph,ON,3,existing,0.9351562499999999
+350912,"772 Paisley Road, Guelph",43.529273,-80.27881,2,0,FLO,Guelph,ON,2,existing,0.890625
+351940,The Junction,43.536278,-80.261389,2,0,FLO,Guelph,ON,2,existing,0.890625
+353427,Guelph - Riverside Park 02,43.561994,-80.270953,2,0,FLO,Guelph,ON,2,existing,0.890625
+356038,ROYAL CITY STATION 1,43.537952,-80.259515,2,0,ChargePoint Network,Guelph,ON,2,existing,0.890625
+361741,Canadian Mental Health Facility - Outside,43.5634631,-80.2740535,3,0,FLO,Guelph,ON,3,existing,0.9351562499999999
+377479,University of Guelph - Bedrock Aquifer Field Facility,43.540379,-80.222368,1,0,Non-Networked,Guelph,ON,1,existing,0.7124999999999999
+386503,Elexicon Group,43.5022849,-80.19360083,4,0,Non-Networked,Guelph,ON,4,existing,0.9462890625
+386817,145Guelph,43.552177,-80.277832,0,4,Non-Networked,Guelph,ON,4,existing,0.9462890625
+416194,Jaral Square,43.5246008,-80.2173375,2,0,FLO,Guelph,ON,2,existing,0.890625
+417001,CONESTOGACOLLEG GU-460SPE-PC1D,43.538323,-80.29472,2,0,ChargePoint Network,Guelph,ON,2,existing,0.890625
+417002,CONESTOGACOLLEG GU-460SPE-PC2D,43.538264,-80.294647,2,0,ChargePoint Network,Guelph,ON,2,existing,0.890625
+417005,CONESTOGACOLLEG GU-460SPE-PC3D,43.538228,-80.294591,2,0,ChargePoint Network,Guelph,ON,2,existing,0.890625
+465321,465 Watson Pkwy N,43.578091,-80.223569,0,4,CHARGELAB,Guelph,ON,4,existing,0.9462890625
+470477,Guelph - South End Community Centre,43.4926045,-80.1925429,8,0,FLO,Guelph,ON,8,existing,0.9499855041503906
