@@ -4,6 +4,22 @@
 
 CIS*4900 project, Fall 2026. Pranav Pulliwar, supervised by Dr. John Akinyemi.
 
+**Final report:** [`docs/ChargeGap_Final_Report.pdf`](docs/ChargeGap_Final_Report.pdf)
+
+## Quick start: reproduce the Guelph results
+
+Needs Python 3.10+. No API key or large downloads: the Guelph demand table and a snapshot of the Guelph stations are in `data/`.
+
+```bash
+git clone https://github.com/pranavpulliwar/ChargeGap.git && cd ChargeGap
+python3 -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python -m pytest -q                                    # 10 tests
+python scripts/run_analysis.py --city config/guelph.json
+```
+
+The last command prints the results table and rewrites `outputs/guelph/` (results, sensitivity table, web map `map.html`, GeoJSON layers). `python scripts/run_analysis.py --synthetic` runs the made-up demo city.
+
 ## The problem
 
 Most "where should the next charger go?" tools count how many people live near a charger. That misses two things.
@@ -15,7 +31,7 @@ Most "where should the next charger go?" tools count how many people live near a
 
 > Does accounting for home-charging access and charger reliability change where new public chargers should go, and how much better does the network hold up when chargers fail, compared with standard distance-based and coverage-based placement?
 
-Hypotheses to test with real data:
+Hypotheses:
 
 - **H1.** Standard methods leave apartment-heavy neighbourhoods under-served relative to their need.
 - **H2.** Reliability-aware placement gives a network that holds up better under outages (higher 5th-percentile coverage in simulation) at the same number of new sites.
@@ -32,14 +48,14 @@ Hypotheses to test with real data:
 | Stress test | Monte Carlo simulation knocks out ports and sites at random 2,000 times and reports the average and 5th-percentile coverage. |
 | Outputs | Results table, sensitivity table, interactive web map, and GeoJSON layers that open directly in ArcGIS Pro or ArcGIS Online. |
 
-## What has been built and tested so far
+## Testing
 
 - Full pipeline in plain Python (pandas, NumPy, requests), so it runs on any laptop.
 - 10 unit tests, including mock runs of the Statistics Canada file parser (one using the real 2021 Geographic Attribute File layout).
 - A demo run on a **synthetic test city** (made-up data, clearly labelled). It shows the method behaves as intended: Farthest-gap misses a dense apartment cluster, Max-coverage finds it, and ChargeGap finds it *and* puts a second site there for redundancy. On that synthetic city ChargeGap raised N-1 resilient need from 34% to 43%, while Max-coverage reached 35%. **These numbers describe fake data and are not findings about Guelph.**
-- **First run on real Guelph data** (2021 Census, 199 dissemination areas, 143,740 residents; 51 existing NRCan sites; 8 new sites; 1 km straight-line reach; 75% port uptime). ChargeGap raised N-1 resilient need from 49.3% (existing network) to 60.4%, against 55.3% for Max-coverage and 52.5% for Farthest-gap. It ranked first or tied in all 12 uptime/reach combinations tested. These are preliminary: straight-line reach, DA centroids as candidate sites, and assumed uptime (see `docs/research_log.md`, Entry 7).
+- **Real Guelph data** (2021 Census, 199 dissemination areas, 143,740 residents; 51 existing NRCan sites; 8 new sites; 1 km straight-line reach; 75% port uptime). ChargeGap raised N-1 resilient need from 49.3% (existing network) to 60.4%, against 55.3% for Max-coverage and 52.5% for Farthest-gap. It ranked first or tied in all 12 uptime/reach combinations tested. Limits: straight-line reach, DA centroids as candidate sites, and assumed uptime (see `docs/research_log.md`, Entry 7).
 
-## Running it on real data (Mac)
+## Rebuilding the data from source
 
 ```bash
 cd chargegap
@@ -48,8 +64,10 @@ pip install -r requirements.txt
 python -m pytest -q                                  # 10 tests should pass
 
 # 1. Stations (Ontario). DEMO_KEY works; a free key avoids rate limits.
-export NREL_API_KEY=your_key                          # optional, https://developer.nrel.gov/signup/
+export NREL_API_KEY=your_key                          # optional, https://developer.nlr.gov/signup/
 python scripts/fetch_stations.py --province ON
+# then set "stations_file" in config/guelph.json to data/stations_ON.json
+# (new stations since Nov 25, 2026 will change the results slightly)
 
 # 2. Census files, see below, saved into data/raw/
 python scripts/prepare_demand.py --gaf data/raw/<gaf file>.csv \
@@ -69,7 +87,7 @@ The parser matches column and row names by their text, so small naming differenc
 
 ## Results (real Guelph data)
 
-First run on real data, Dec 2, 2026: 2021 Census (CSD 3523008, 199 populated dissemination areas, 143,740 residents) and 51 existing public sites (163 ports) from NRCan station data fetched Nov 25, 2026. Settings: 8 new sites per method, 1 km straight-line reach, 75% port uptime, 95% site uptime, 2,000 outage simulations. All values are percentages; "need" is population weighted by likely reliance on public charging. From `outputs/guelph/results.csv`.
+Run on Dec 2, 2026: 2021 Census (CSD 3523008, 199 populated dissemination areas, 143,740 residents) and 51 existing public sites (163 ports) from NRCan station data fetched Nov 25, 2026. Settings: 8 new sites per method, 1 km straight-line reach, 75% port uptime, 95% site uptime, 2,000 outage simulations. All values are percentages; "need" is population weighted by likely reliance on public charging. From `outputs/guelph/results.csv`.
 
 | Method | New sites | Population covered | Need covered | Need reliably covered | N-1 resilient need | High-gap reliably covered | Low-gap reliably covered | Outage sim mean | Outage sim 5th pct |
 |---|---|---|---|---|---|---|---|---|---|
@@ -80,7 +98,7 @@ First run on real data, Dec 2, 2026: 2021 Census (CSD 3523008, 199 populated dis
 
 Sensitivity (`outputs/guelph/sensitivity.csv`, 12 combinations of port uptime 65-95% and reach 0.8-1.5 km): ChargeGap was first or tied on need reliably covered and on N-1 resilient need in all 12. It tied Max coverage at 0.8 km reach; its N-1 lead was 3.5 to 5.2 points at 1.0 km and about 15 points at 1.5 km. The order of the two baselines changed with reach (Farthest gap beat Max coverage only at 1.5 km).
 
-Caveats: straight-line reach, DA centroids as candidate sites, and an assumed uptime. These are preliminary results; see `docs/research_log.md`, Entry 7.
+Caveats: straight-line reach, DA centroids as candidate sites, and an assumed uptime; see `docs/research_log.md`, Entry 7.
 
 Validation: all 11 City-owned charging locations listed on guelph.ca match NRCan records, with identical charger counts (38 in total). NRCan splits Riverside Park into two records 0.18 km apart. See `outputs/validation/guelph_city_check.csv` and `docs/research_log.md`, Entry 8.
 
@@ -163,7 +181,7 @@ Known issue: on map 1 the port-density raster stops in a straight edge at the ou
 - Church, R. and ReVelle, C. (1974). The maximal covering location problem. *Papers of the Regional Science Association*, 32, 101-118.
 - Nemhauser, G., Wolsey, L. and Fisher, M. (1978). An analysis of approximations for maximizing submodular set functions. *Mathematical Programming*, 14, 265-294.
 - Rempel, D., Cullen, C., Bryan, M. M. and Cezar, G. V. (2023). Reliability of open public electric vehicle direct current fast chargers. *Human Factors*. https://doi.org/10.1177/00187208231215242
-- NREL Alternative Fuel Stations API (includes Natural Resources Canada station data). https://developer.nrel.gov/docs/transportation/alt-fuel-stations-v1/
+- NLR (formerly NREL) Alternative Fuel Stations API (includes Natural Resources Canada station data). https://developer.nlr.gov/docs/transportation/alt-fuel-stations-v1/
 - Statistics Canada (2022-2023). 2021 Census of Population: Geographic Attribute File and Census Profile.
 
 ## Project layout
@@ -173,9 +191,10 @@ chargegap/        library: geo.py, model.py, placement.py, data.py, report.py
 scripts/          fetch_stations.py, prepare_demand.py, run_analysis.py, station_summary.py,
                   arcgis_analysis.py and arcgis_maps.py (ArcGIS Pro)
 config/           one JSON per city
-data/             guelph_demand.csv (built from the 2021 Census); raw/ and stations_ON.json are not in git
+data/             guelph_demand.csv (built from the 2021 Census), stations_guelph.json (station snapshot,
+                  Nov 25, 2026); raw/ and stations_ON.json are not in git
 ChargeGap_Guelph/ ArcGIS Pro project (.aprx)
-docs/             research_log.md, research_log_windows.md
+docs/             ChargeGap_Final_Report.pdf, research_log.md, research_log_windows.md
 tests/            unit tests
 outputs/          guelph/ (real results, maps, GeoJSON), arcgis/, validation/, synthetic/ (made-up demo city)
 ```
